@@ -5,7 +5,7 @@ function [qBest, found, reason] = ...
 
     poseTolerance = 1e-6;
 
-    singularityTolerance = 0.01;
+    singularityTolerance = 0.01; 
 
     maxJointStep = 0.1;
 
