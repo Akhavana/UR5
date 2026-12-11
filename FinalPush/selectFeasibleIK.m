@@ -64,6 +64,17 @@ function [qBest, found, reason] = ...
 
         validFK = validFK + 1;
 
+        kMin = ceil((limits(:,1) - q)/(2*pi));
+        kMax = floor((limits(:,2) - q)/(2*pi));
+
+        if any(kMin > kMax)
+            continue;
+        end
+
+        k = round((qPrevious - q)/(2*pi));
+        k = max(kMin, min(kMax, k));
+        q = q + 2*pi*k;
+
         %% C.3: Joint Limits
 
         if any(q < limits(:,1)) || ...
@@ -132,6 +143,7 @@ function [qBest, found, reason] = ...
         %% C.7: Distance From Previous Configuration
 
         distances(i) = norm(deltaQ);
+        solutions(:,i) = q;
 
     end
 
