@@ -13,7 +13,7 @@ function [qBest, found, reason] = ...
 
     %% Part A: Generate IK Candidates
 
-    solutions = ur5InvKin(gd, robotType);
+    solutions = ur5InvKin(gd, robotType); 
 
     N = size(solutions,2);
 
