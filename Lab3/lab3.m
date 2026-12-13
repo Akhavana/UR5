@@ -2,8 +2,12 @@ clear;
 clc;
 close all;
 
+setenv("ROS_DOMAIN_ID","6")
+setenv("ROS_LOCALHOST_ONLY", "1")
+
+
 addpath('~/rdkdc_ws/src/rdkdc/ur5e_interface')
-type = 'ur5e';
+type = 'ur5';
 ur = ur5_interface();
 pause(2);
 
