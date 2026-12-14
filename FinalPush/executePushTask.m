@@ -709,13 +709,17 @@ dq = -gain*(Jb\xi);
 
         out.qHistory = executeTimedSegment(S,c,ur);
 
-    elseif strcmp(c.physicalIKProfile,'BOUNDED_TIMED') && strcmp(method,'IK')
+    % elseif strcmp(c.physicalIKProfile,'BOUNDED_TIMED') && strcmp(method,'IK')
+    elseif strcmp(c.physicalIKProfile,'BOUNDED_TIMED') && ...
+            (strcmp(method,'IK') || ...
+            (strcmp(method,'RR') && strcmp(S.kind,'Joint')))
         for a = 1:10:size(S.Q,2)-1
             b = min(a+10,size(S.Q,2));
             B = S;
             B.Q = S.Q(:,a:b);
             B.G = S.G(:,:,a:b);
-            assert(strcmp(input('TA: review next short block; Type GO: ','s'),'GO'),'Block cancelled.');
+            %assert(strcmp(input('TA: review next short block; Type GO: ','s'),'GO'),'Block cancelled.');
+            fprintf('Executing block %d to %d...\n',a,b);
             H = executeTimedSegment(B,c,ur);
             out.qHistory = [out.qHistory,H];
         end

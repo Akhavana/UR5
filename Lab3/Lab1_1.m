@@ -1,5 +1,7 @@
 % lab1_1.m
 clear; clc;
+setenv("ROS_DOMAIN_ID","6")
+setenv("ROS_LOCALHOST_ONLY","1")
 addpath("~/rdkdc_ws/src/rdkdc/ur5e_interface");
 
 try

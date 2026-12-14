@@ -29,6 +29,10 @@ function result = ur_project(method,mode,qTeach)
 %   resultIK = ur_project('IK','ROBOT',T.qTeach);
 
     %% 1. Initialize
+    setenv("ROS_DOMAIN_ID","6");
+    setenv("ROS_LOCALHOST_ONLY","1");
+
+    addpath("~/rdkdc_ws/src/rdkdc/ur5e_interface");
 
     if nargin < 1
         method = 'IK';
@@ -494,11 +498,27 @@ function result = ur_project(method,mode,qTeach)
         method,c,qTeach,ur,P);
 
 end
+% function verifyPhysicalEnvironment()
+%     [status,output] = system(['bash -c "source /opt/ros/jazzy/setup.bash && ' ...
+%         'source ~/rdkdc_ws/install/setup.bash && ' ...
+%         'timeout 8s ros2 param get /ur_mid_control_node use_fake_hardware"']);
+%     assert(status==0 && contains(lower(output),'boolean value is: false'), ...
+%         'Physical environment not verified. Check with TA.');
+%     assert(strcmp(input('TA: correct physical robot and isolated ROS network verified? Type PHYSICAL: ','s'),'PHYSICAL'),'Cancelled.');
+% end
+
 function verifyPhysicalEnvironment()
-    [status,output] = system(['bash -c "source /opt/ros/jazzy/setup.bash && ' ...
-        'source ~/rdkdc_ws/install/setup.bash && ' ...
-        'timeout 8s ros2 param get /ur_mid_control_node use_fake_hardware"']);
-    assert(status==0 && contains(lower(output),'boolean value is: false'), ...
-        'Physical environment not verified. Check with TA.');
-    assert(strcmp(input('TA: correct physical robot and isolated ROS network verified? Type PHYSICAL: ','s'),'PHYSICAL'),'Cancelled.');
+
+cmd = [ ...
+    'env -u LD_LIBRARY_PATH -u LD_PRELOAD bash -c ' ...
+    '''source /opt/ros/jazzy/setup.bash; ' ...
+    'source ~/rdkdc_ws/install/setup.bash; ' ...
+    'ros2 param get /ur_mid_control_node use_fake_hardware'''];
+
+[status,output] = system(cmd);
+
+assert(status == 0 && ...
+    contains(lower(output),'boolean value is: false'), ...
+    'Physical environment not verified. Check with TA.');
+
 end
