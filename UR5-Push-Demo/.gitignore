@@ -1,0 +1,6 @@
+DemoContact.mat
+HomeConfig.mat
+*.mat.bak
+*.asv
+results/
+.DS_Store
