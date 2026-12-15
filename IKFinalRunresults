@@ -1,3 +1,613 @@
+resultIK = demoIK('ROBOT');
+
+c = 
+
+  struct with fields:
+
+    robotType: 'ur5'
+          gtc: [4×4 double]
+       radius: 0.0085
+
+
+NO-ROTATION PUSHING MODE
+Extra transfer clearance: 50.0 mm
+Elevated transfer point (mm):
+  -25.6004
+  566.3998
+  185.0000
+
+Tool offset in flange frame (mm):
+   49.0000
+         0
+  122.2800
+
+Tool offset in base frame (mm):
+   14.7073
+   46.7407
+ -122.2800
+
+IK demo: 10 segments
+P1 P2 P3 P4 (mm):
+  -25.6004  -25.6004  -25.6004  -25.6004
+  339.3998  369.3998  516.3998  486.3998
+   85.5902   85.5902   85.5902   85.5902
+
+[WARN] [1797376554.269567839] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797376554.269582399] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Boolean value is: False
+
+Starting autonomous demo.
+PHYSICAL ROBOT EXECUTION.
+Initial home error: 0.00001204 rad
+
+====================================
+PART A: FIRST PUSH
+====================================
+
+Segment 1 of 10
+
+====================================
+Home to elevated start
+Motion type: Joint
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 51 to 61...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 61 to 71...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 71 to 81...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 81 to 91...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 91 to 101...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 101 to 111...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 111 to 121...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 121 to 131...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 131 to 141...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 141 to 151...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 151 to 161...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 161 to 171...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 171 to 181...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 181 to 191...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+Executing block 191 to 201...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.032272 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00019251 rad
+Cartesian endpoint error: 0.060757 mm
+Orientation error: 0.00016966 rad
+Minimum recorded sigma: 0.104215
+Execution time: 23.966 s
+
+Segment 2 of 10
+
+====================================
+Lower to first contact
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.120052 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.001 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.021 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.051 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.086 s
+Maximum interval speed: 0.125000 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00049750 rad
+Cartesian endpoint error: 0.135762 mm
+Orientation error: 0.00006796 rad
+Minimum recorded sigma: 0.166034
+Execution time: 6.034 s
+
+Segment 3 of 10
+
+====================================
+First push
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.012 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 11 to 17...
+Checking 7 joint waypoints...
+Trajectory waypoints: 7
+Command duration: 0.800 s
+Maximum interval speed: 0.123348 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00028385 rad
+Cartesian endpoint error: 0.079220 mm
+Orientation error: 0.00022463 rad
+Minimum recorded sigma: 0.164954
+Execution time: 2.191 s
+
+Measured forward pen travel: 30.022 mm
+Assumed return distance: 30.000 mm (not cube feedback)
+
+====================================
+PART B: RECALCULATE RETURN PATH
+====================================
+
+NO-ROTATION PUSHING MODE
+Extra transfer clearance: 50.0 mm
+Elevated transfer point (mm):
+  -25.5987
+  566.4283
+  185.0000
+
+Tool offset in flange frame (mm):
+   49.0000
+         0
+  122.2800
+
+Tool offset in base frame (mm):
+   14.7073
+   46.7407
+ -122.2800
+
+Feedback-adjusted task points:
+   -0.0256   -0.0256   -0.0256   -0.0256
+    0.3394    0.3694    0.5164    0.4864
+    0.0856    0.0856    0.0856    0.0856
+
+Remaining segments: 7
+Return plan passed numerical validation.
+
+====================================
+PART C: RETURN PUSH AND HOME
+====================================
+
+Segment 4 of 10
+
+====================================
+Lift after first push
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.070 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.042 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.017 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.125000 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.120479 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00026823 rad
+Cartesian endpoint error: 0.118967 mm
+Orientation error: 0.00010840 rad
+Minimum recorded sigma: 0.185413
+Execution time: 6.149 s
+
+Segment 5 of 10
+
+====================================
+Translate above cube
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.119651 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.115330 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.111386 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.107818 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.104623 rad/s
+Executing block 51 to 61...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.101790 rad/s
+Executing block 61 to 71...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.099311 rad/s
+Executing block 71 to 81...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.097176 rad/s
+Executing block 81 to 91...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.099995 rad/s
+Executing block 91 to 100...
+Checking 10 joint waypoints...
+Trajectory waypoints: 10
+Command duration: 0.950 s
+Maximum interval speed: 0.103283 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00050685 rad
+Cartesian endpoint error: 0.225372 mm
+Orientation error: 0.00032937 rad
+Minimum recorded sigma: 0.197960
+Execution time: 11.898 s
+
+Segment 6 of 10
+
+====================================
+Approach opposite contact without rotation
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.099821 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.096412 rad/s
+Executing block 21 to 27...
+Checking 7 joint waypoints...
+Trajectory waypoints: 7
+Command duration: 0.800 s
+Maximum interval speed: 0.093203 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00023084 rad
+Cartesian endpoint error: 0.084432 mm
+Orientation error: 0.00013144 rad
+Minimum recorded sigma: 0.244401
+Execution time: 3.388 s
+
+Segment 7 of 10
+
+====================================
+Lower to opposite contact
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.109045 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.110635 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.112244 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.113822 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.115312 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00016629 rad
+Cartesian endpoint error: 0.100385 mm
+Orientation error: 0.00013890 rad
+Minimum recorded sigma: 0.252219
+Execution time: 6.030 s
+
+Segment 8 of 10
+
+====================================
+Return push
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.095751 rad/s
+Executing block 11 to 17...
+Checking 7 joint waypoints...
+Trajectory waypoints: 7
+Command duration: 0.800 s
+Maximum interval speed: 0.093436 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00032148 rad
+Cartesian endpoint error: 0.150674 mm
+Orientation error: 0.00028867 rad
+Minimum recorded sigma: 0.254522
+Execution time: 2.141 s
+
+Measured return pen travel: 30.058 mm
+
+Segment 9 of 10
+
+====================================
+Final lift
+Motion type: Cartesian
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.121157 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.118914 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.116618 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.114336 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.112122 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00013924 rad
+Cartesian endpoint error: 0.059114 mm
+Orientation error: 0.00009683 rad
+Minimum recorded sigma: 0.254102
+Execution time: 6.007 s
+
+Segment 10 of 10
+
+====================================
+Return home
+Motion type: Joint
+====================================
+Executing block 1 to 11...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 11 to 21...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 21 to 31...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 31 to 41...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 41 to 51...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 51 to 61...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 61 to 71...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 71 to 81...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 81 to 91...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 91 to 101...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 101 to 111...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 111 to 121...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 121 to 131...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 131 to 141...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 141 to 151...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 151 to 161...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 161 to 171...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 171 to 181...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 181 to 191...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+Executing block 191 to 201...
+Checking 11 joint waypoints...
+Trajectory waypoints: 11
+Command duration: 1.000 s
+Maximum interval speed: 0.071821 rad/s
+
+Segment completed successfully.
+Joint endpoint error: 0.00020409 rad
+Cartesian endpoint error: 0.033508 mm
+Orientation error: 0.00034562 rad
+Minimum recorded sigma: 0.104474
+Execution time: 24.140 s
+
+====================================
 FINAL PUSH TASK RESULTS
 ====================================
 Method: IK
