@@ -215,3 +215,22 @@ disp(1000*c.gtc(1:3,4))
 disp('Robot tool0 position (mm):')
 disp(1000*gst(1:3,4))
 
+>> disp('Robot tool0 position (mm):')
+Robot tool0 position (mm):
+>> disp(1000*gst(1:3, 4))
+  106.9618
+  413.8721
+  104.5424
+
+>> disp('Configured board Z (mm):')
+Configured board Z (mm):
+>> disp(1000*c.boardZ)
+     5
+
+>> disp('Tool offset (mm):')
+Tool offset (mm):
+>> disp(1000*c.gtc(1:3,4))
+   49.0000
+         0
+  122.2800
+
