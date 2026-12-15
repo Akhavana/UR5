@@ -1,8 +1,8 @@
 function P = demoRectangleIK(mode,L,W)
-% Rectangle in the base XY plane, with constant taught pen orientation.
-% demoRectangleIK('PLAN',0.030,0.020)  % no motion
-% demoRectangleIK('ROBOT',0.030,0.020) % TA-supervised, from taught corner
-% L and W are signed displacements along base X and Y, in meters.
+% Rectangle in the base XY plane with constant taught pen orientation
+% demoRectangleIK('PLAN',0.030,0.020)  % this is no motion
+% demoRectangleIK('ROBOT',0.030,0.020) % this is with motion, from taught corner
+% L and W are signed displacements along base X and Y, in meters
 
 if nargin<1, mode='PLAN'; end
 if nargin<2, L=0.030; end
