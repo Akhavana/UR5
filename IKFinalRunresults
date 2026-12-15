@@ -1,0 +1,17 @@
+FINAL PUSH TASK RESULTS
+====================================
+Method: IK
+Completed segments: 10 / 10
+Forward pen travel: 30.021630 mm
+Return pen travel: 30.058174 mm
+Assumed cube forward displacement: 30.000000 mm
+Actual cube forward displacement: NOT MEASURED
+Actual cube residual: NOT MEASURED
+Final home error: 0.00010777 rad
+Minimum recorded sigma: 0.104215
+RR iterations: 0
+Total experiment time: 93.691 s
+Motion completion: 1
+Task acceptance: UNVERIFIED_CUBE
+Results saved to:
+/nfshomes/carul1/Desktop/rdk_proj_last/UR5/UR5-Push-Demo/results/tp1cc085e7_a464_4d3d_a85e_dd0817be1196_push.mat
