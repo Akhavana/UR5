@@ -200,3 +200,17 @@ demoRectangleIK('PLAN',L,W);
 
 Replan before executing whenever the dimensions or starting configuration change.
 
+
+
+update: 
+ run 
+`c = pushConfig();
+s = load(fullfile(c.root,'RectangleContact.mat'));
+qCurrent = ur5e.get_current_joints();
+qCurrent = qCurrent(:);
+qError = abs(qCurrent - s.qStart(:));
+disp(qError)
+disp(max(qError))`
+
+ 
+
