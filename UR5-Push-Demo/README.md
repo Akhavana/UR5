@@ -202,15 +202,17 @@ Replan before executing whenever the dimensions or starting configuration change
 
 
 
+c = pushConfig();
 
-qError = abs(qActual - Q(:,k));
+ur = evalin('base','ur5e');
 
-fprintf('Waypoint: %d / %d\n', k, size(Q,2));
-fprintf('Maximum joint error: %.6f rad\n', max(qError));
+qStart = ur.get_current_joints();
+qStart = qStart(:);
 
-disp('Desired joints:');
-disp(Q(:,k));
+validateJointConfig(qStart,c);
 
-disp('Actual joints:');
-disp(qActual);
+g = urFwdKin(qStart,c.robotType)*c.gtc;
+
+p1 = g(1:3,4);
+R = g(1:3,1:3);
 
