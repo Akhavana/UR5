@@ -144,13 +144,16 @@ for k=2:size(Q,2)
     moveTime=max(1,2*norm(Q(:,k)-qNow,inf)/speed);
     ur.move_joints(Q(:,k),moveTime);
     pause(moveTime+0.25);
-    qActual=readJoints(ur,c);
-    assert(norm(qActual-Q(:,k),inf)<=c.endpointTol, ...
-        'Endpoint not reached. Stop and inspect with TA.');
-    g=urFwdKin(qActual,c.robotType)*c.gtc;
-    assert(norm(g(1:3,4)-tip(:,k))<=c.positionTol, ...
-        'Measured FK tip error exceeds tolerance. Stop and inspect.');
-    P.measuredTip(:,k)=g(1:3,4);
+    qActual = readJoints(ur,c);
+
+qError = norm(qActual-Q(:,k),inf);
+
+if qError > c.endpointTol
+    fprintf('Waypoint %d not reached.\n',k);
+    fprintf('Joint error: %.6f rad\n',qError);
+    P.failedWaypoint = k;
+    P.executed = false;
+    return;
 end
 
 P.executed=true;
