@@ -78,19 +78,23 @@ The planner checks sampled kinematics, not certified collision avoidance. The TA
 ## 5. Extra Credit: Rectangle Drawing Using Inverse Kinematics
 the commands in order: 
 position the pin tip approx 10 mm above the board at the desired corner/location and run `teachRectangle` then enter YES and SAVE
+
 preview traj `demoRectangleIK('PLAN',0.030,0.020)`
 then run `ur5e.switch_to_ros_control();
 pause(2);
 ur5e.activate_pos_control();
 pause(2);
 demoRectangleIK('ROBOT',0.030,0.020)` this verifies the traj
+
 then reposition the pen tip to board and run `teachRectangle
 demoRectangleIK('PLAN',0.030,0.020)`
+
 after verifying, run `ur5e.switch_to_ros_control();
 pause(2);
 ur5e.activate_pos_control();
 pause(2);
 demoRectangleIK('ROBOT',0.030,0.020)`
+
 when the drawing is complete run `returnHome`
 
 ### 5.1 Setup
