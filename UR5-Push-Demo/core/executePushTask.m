@@ -630,7 +630,7 @@ for k = targetIndices
                 %
                 % Here K*Tstep = 0.5
 
-                gain = 0.5;
+                gain = 0.8;
 if isSim
     gain = 0.9;
 end
@@ -874,7 +874,9 @@ function qHistory = executeTimedSegment(S,c,ur)
 
     %% Calculate conservative waypoint timing
 
-    speed = min(c.maxSpeed,0.10);
+    % speed = min(c.maxSpeed,0.10);
+
+    speed = c.maxSpeed;
 
     assert(speed>0 && isfinite(speed));
 
@@ -1100,8 +1102,8 @@ end
 
     %% Conservative timing
 
-    minimumDuration = 0.5;
-settlingPause = 0.25;
+    minimumDuration = 0.25;
+settlingPause = 0.10;
 if isSim
     minimumDuration = 0.25;
     settlingPause = 0.10;
@@ -1271,8 +1273,8 @@ while i < N
 
         jointDistance = norm(S.Q(:,j)-S.Q(:,i),inf);
 
-        if tipDistance > 0.005 || ...
-           toolDistance > 0.005 || ...
+        if tipDistance > 0.010 || ...
+           toolDistance > 0.010 || ...
            angle > deg2rad(5) || ...
            jointDistance > 0.04
             break;

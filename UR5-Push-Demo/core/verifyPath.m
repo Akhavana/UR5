@@ -1,6 +1,6 @@
 function result = verifyPath(G, qStart, limits)
 
-    robotType = 'ur5e';
+    robotType = 'ur5';
 
     poseTolerance = 1e-6;
 

@@ -1,8 +1,10 @@
 function c = pushConfig()
 % SI units. Replace nominal values with TA-verified measurements.
-c.robotType = 'ur5e';
+c.robotType = 'ur5';
 c.gtc = eye(4); c.gtc(1:3,4) = [0.049;0;0.12228];
-c.radius = 0.065/(2*pi);
+%c.radius = 0.065/(2*pi);
+
+c.radius = 0.0085
 c.tipLength = 0.010;
 c.cubeWidth = 0.130;
 c.cubeHeight = 0.130;
@@ -21,7 +23,7 @@ c.holderHeight = 0.046; % flange to lowest holder surface, excluding shaft
 c.minHolderClearance = 0.010;
 c.limits = repmat([-2*pi,2*pi],6,1); c.limits(3,:) = [-pi,pi];
 c.sigmaMin = 0.01;
-c.maxSpeed = 0.10; % rad/s, conservative command target
+c.maxSpeed = 0.25; % rad/s, conservative command target
 c.maxStep = 0.035;
 c.endpointTol = 0.001; % rad
 c.positionTol = 0.0003; % m

@@ -1,7 +1,7 @@
 function [qBest, found, reason] = ...
     selectFeasibleIK(gd, qPrevious, limits)
 
-    robotType = 'ur5e';
+    robotType = 'ur5';
 
     poseTolerance = 1e-6;
 

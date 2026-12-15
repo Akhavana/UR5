@@ -1,6 +1,6 @@
 function result = planJointPath(qStart, qEnd, limits)
 
-    robotType = 'ur5e';
+    robotType = 'ur5';
 
     %% Part A: Parameters
 
