@@ -14,20 +14,20 @@ validateattributes(W,{'numeric'},{'scalar','real','finite','nonzero'});
 
 %% 1. Load the taught pen-tip pose
 
-c=pushConfig();
-assert(strcmp(c.robotType,'ur5'),'Expected UR5 kinematics.');
-file=fullfile(c.root,'RectangleContact.mat');
-assert(isfile(file),'Run teachRectangle first.');
-s=load(file,'qStart','robotType','gtc');
-assert(isfield(s,'qStart') && isfield(s,'robotType') && isfield(s,'gtc'), ...
-    'Invalid teaching file. Reteach the rectangle.');
-assert(strcmp(s.robotType,c.robotType) && isequal(s.gtc,c.gtc), ...
-    'Robot model or pen offset changed. Reteach.');
-qStart=s.qStart(:);
+c = pushConfig();
+
+ur = evalin('base','ur5e');
+
+qStart = ur.get_current_joints();
+qStart = qStart(:);
+
 validateJointConfig(qStart,c);
-g=urFwdKin(qStart,c.robotType)*c.gtc;
-p1=g(1:3,4);
-R=g(1:3,1:3);
+
+g = urFwdKin(qStart,c.robotType)*c.gtc;
+
+p1 = g(1:3,4);
+R = g(1:3,1:3);
+
 assert(norm(R(:,3)-[0;0;-1]) <= 2*sin(deg2rad(2)/2), ...
     'Pen must point down within 2 degrees.');
 assert(p1(3)>=c.boardZ-c.positionTol,'Tip below board. Reteach.');
