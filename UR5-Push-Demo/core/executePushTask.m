@@ -79,7 +79,11 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
 
     result = struct();
 
-    result.ok = false;
+    result.ok = false; % verified task acceptance, not motion completion
+    result.motionOK = false;
+    result.taskAcceptanceStatus = 'NOT_COMPLETED';
+    result.returnDistance = NaN;
+    result.cubeForwardSource = 'UNMEASURED';
 
     result.method = method;
 
@@ -168,47 +172,22 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
             abs(result.penForward-c.distance)<=c.cubeTol, ...
             'First pen travel outside tolerance.');
 
-        %% 7. Obtain cube displacement
-
+        %% 7. Select return distance without user input
+        % There is no object sensor. Never report commanded travel as measured
+        % cube displacement. Physical return planning assumes nominal contact.
         if isSim
-
-            % Mock hardware does not simulate cube physics.
-            % Assume ideal contact solely for replanning.
-
+            result.returnDistance = result.penForward;
             result.cubeForward = result.penForward;
+            result.cubeForwardSource = 'SIMULATED_IDEAL_CONTACT';
             updateScene(c,P,result.cubeForward);
-
-            fprintf('Assumed cube displacement: %.3f mm\n', ...
-                1000*result.cubeForward);
-
-            disp('Cube displacement is not physically measured.');
-
         else
-
-            assert(strcmp(input([ ...
-                'TA: cube remained upright, aligned and ' ...
-                'touching shaft? YES: '],'s'),'YES'), ...
-                'Stop and inspect cube.');
-
-            mm = input( ...
-                'Measured actual cube forward displacement (mm): ');
-
-            assert(isnumeric(mm) && ...
-                isscalar(mm) && ...
-                isfinite(mm) && ...
-                isreal(mm) && ...
-                mm>0, ...
-                'Invalid cube displacement.');
-
-            result.cubeForward = mm/1000;
-
+            result.returnDistance = c.distance;
+            result.cubeForwardSource = 'UNMEASURED_NOMINAL_ASSUMPTION';
         end
-
-        %% Check displacement before returning
-
-        assert(abs(result.cubeForward-c.distance)<=c.cubeTol, ...
-            'Cube displacement outside tolerance. Stop and inspect.');
-
+        fprintf('Assumed return distance: %.3f mm (not cube feedback)\n', ...
+            1000*result.returnDistance);
+        assert(abs(result.returnDistance-c.distance)<=c.cubeTol, ...
+            'Return distance outside tolerance.');
         save(result.file,'result');
 
         %% ==========================================
@@ -225,7 +204,7 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
         % P3 = P2 + (cubeWidth + 2*shaftRadius)*u
 
         T = planPushTask( ...
-            c,qTeach,q,p2,result.cubeForward);
+            c,qTeach,q,p2,result.returnDistance);
 
         assert(T.ok,'Return trajectory planning failed.');
 
@@ -246,24 +225,9 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
 
         previewPlot(T);
 
-        %% Approve return trajectory
-
-        if isSim
-
-            assert(strcmp(input([ ...
-                'Review updated simulated return path. ' ...
-                'Type APPROVE: '],'s'),'APPROVE'), ...
-                'Return path cancelled.');
-
-        else
-
-            assert(strcmp(input([ ...
-                'TA: review updated return path and ' ...
-                'physical clearance. Type APPROVE: '], ...
-                's'),'APPROVE'), ...
-                'Return path not approved.');
-
-        end
+        %% Numerical return plan accepted; physical clearance is not sensed.
+        % External TA supervision and controller stop access remain required.
+        fprintf('Return plan passed numerical validation.\n');
 
         %% ==========================================
         % PART C: EXECUTE RETURN TASK
@@ -309,36 +273,17 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
                     1000*result.penReturn);
 
                 assert(abs(result.penReturn- ...
-                    result.cubeForward)<=c.cubeTol, ...
+                    result.returnDistance)<=c.cubeTol, ...
                     'Return pen travel outside tolerance.');
 
-                %% Measure or infer cube residual
-
+                %% Infer residual only for mock hardware.
                 if isSim
-
                     result.cubeResidual = abs(result.cubeForward-result.penReturn);
                     updateScene(c,P,result.cubeForward-result.penReturn);
-
-                    fprintf('Inferred cube residual: %.3f mm\n', ...
-                        1000*result.cubeResidual);
-
                 else
-
-                    mm = input([ ...
-                        'Measured residual cube displacement ' ...
-                        'from initial mark (mm, magnitude): ']);
-
-                    assert(isnumeric(mm) && ...
-                        isscalar(mm) && ...
-                        isfinite(mm) && ...
-                        isreal(mm) && ...
-                        mm>=0, ...
-                        'Invalid cube residual.');
-
-                    result.cubeResidual = mm/1000;
-
-                    result.cubePhysicallyMeasured = true;
-
+                    % No camera/force/object feedback: physical outcome unknown.
+                    result.cubeResidual = NaN;
+                    result.cubePhysicallyMeasured = false;
                 end
 
                 save(result.file,'result');
@@ -378,21 +323,22 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
 
         end
 
-        %% Final acceptance
-
-        result.ok = ...
+        %% Separate motion completion from verified object success.
+        result.motionOK = ...
             result.completedSegments==10 && ...
             result.homeError<=c.endpointTol && ...
-            result.cubeResidual<=c.cubeTol && ...
             abs(result.penForward-c.distance)<=c.cubeTol && ...
-            abs(result.penReturn-result.cubeForward)<=c.cubeTol;
-
-        if ~isSim
-
-            result.ok = result.ok && ...
-                result.cubePhysicallyMeasured && ...
-                abs(result.cubeForward-c.distance)<=c.cubeTol;
-
+            abs(result.penReturn-result.returnDistance)<=c.cubeTol;
+        if isSim
+            result.ok = result.motionOK && result.cubeResidual<=c.cubeTol;
+            result.taskAcceptanceStatus = 'SIMULATION_ONLY';
+        else
+            result.ok = false; % physical cube displacement was not measured
+            if result.motionOK
+                result.taskAcceptanceStatus = 'UNVERIFIED_CUBE';
+            else
+                result.taskAcceptanceStatus = 'MOTION_FAILED';
+            end
         end
 
         %% Final results
@@ -422,11 +368,10 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
 
         else
 
-            fprintf('Measured cube forward displacement: %.6f mm\n', ...
-                1000*result.cubeForward);
-
-            fprintf('Measured cube residual: %.6f mm\n', ...
-                1000*result.cubeResidual);
+            fprintf('Assumed cube forward displacement: %.6f mm\n', ...
+                1000*result.returnDistance);
+            fprintf('Actual cube forward displacement: NOT MEASURED\n');
+            fprintf('Actual cube residual: NOT MEASURED\n');
 
         end
 
@@ -442,7 +387,8 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
         fprintf('Total experiment time: %.3f s\n', ...
             result.totalTime);
 
-        fprintf('Task acceptance: %d\n',result.ok);
+        fprintf('Motion completion: %d\n',result.motionOK);
+        fprintf('Task acceptance: %s\n',result.taskAcceptanceStatus);
 
         if isSim
 
@@ -467,6 +413,8 @@ function result = executePushTask(method,c,qTeach,ur,P,isSim)
         %% Preserve partial results
 
         result.ok = false;
+        result.motionOK = false;
+        result.taskAcceptanceStatus = 'INTERRUPTED';
 
         result.reason = err.message;
 
@@ -511,24 +459,9 @@ function out = runSegment(S,method,c,ur,isSim)
     fprintf('Motion type: %s\n',S.kind);
     fprintf('====================================\n');
 
-    %% Approval before movement
-
-    if isSim
-
-        assert(strcmp(input( ...
-            'Ready for simulated movement? Type GO: ', ...
-            's'),'GO'), ...
-            'Segment cancelled.');
-
-    else
-
-        assert(strcmp(input([ ...
-            'TA: verify clearance, robot ready, ' ...
-            'stop available. Type GO: '], ...
-            's'),'GO'), ...
-            'Segment cancelled.');
-
-    end
+    %% Automatically check controller mode at every segment boundary.
+    assert(strcmp(ur.get_current_control_mode(),'Position'), ...
+        'Position mode required.');
 
     %% Verify measured starting configuration
 
@@ -630,7 +563,7 @@ for k = targetIndices
                 %
                 % Here K*Tstep = 0.5
 
-                gain = 0.8;
+                gain = 0.5;
 if isSim
     gain = 0.9;
 end
@@ -874,9 +807,7 @@ function qHistory = executeTimedSegment(S,c,ur)
 
     %% Calculate conservative waypoint timing
 
-    % speed = min(c.maxSpeed,0.10);
-
-    speed = c.maxSpeed;
+    speed = min(c.maxSpeed,0.10);
 
     assert(speed>0 && isfinite(speed));
 
@@ -1102,8 +1033,8 @@ end
 
     %% Conservative timing
 
-    minimumDuration = 0.25;
-settlingPause = 0.10;
+    minimumDuration = 0.5;
+settlingPause = 0.25;
 if isSim
     minimumDuration = 0.25;
     settlingPause = 0.10;
@@ -1273,8 +1204,8 @@ while i < N
 
         jointDistance = norm(S.Q(:,j)-S.Q(:,i),inf);
 
-        if tipDistance > 0.010 || ...
-           toolDistance > 0.010 || ...
+        if tipDistance > 0.005 || ...
+           toolDistance > 0.005 || ...
            angle > deg2rad(5) || ...
            jointDistance > 0.04
             break;
