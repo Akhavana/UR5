@@ -72,3 +72,111 @@ showConfig
 Results are saved in `results/` with unique run files plus latest IK/RR summaries. Original no-rotation IK completed 10/10 physical segments; pen travels 30.012 / 30.053 mm, cube residual 10 mm, task acceptance false. Do not claim full task success. The return-contact gap was suspected, not measured; no speculative correction is applied. RR uses adaptive Cartesian targets and bounded timed joint segments; full physical completion is not established. The clean package was statically reviewed, not run in MATLAB or on hardware. See `VALIDATION.md`.
 
 The planner checks sampled kinematics, not certified collision avoidance. The TA must approve real geometry, clearances and each motion. Share only with authorized classmates in accordance with course rules; original course code attribution remains intact.
+
+
+
+## 5. Extra Credit: Rectangle Drawing Using Inverse Kinematics
+
+### 5.1 Setup
+
+Add `teachRectangle.m` and `demoRectangleIK.m` to the project folder. The remaining project files can stay unchanged.
+
+Initialize the robot:
+
+```matlab
+setup('ROBOT',6)
+```
+
+### 5.2 Teach the Starting Corner
+
+Using the teach pendant, position the pen vertically at the first corner of the rectangle. For the initial test, position the pen approximately 10 mm above the board.
+
+With the robot stationary, run:
+
+```matlab
+teachRectangle
+```
+
+Type `YES` and `SAVE` when prompted. The starting configuration is saved in `RectangleContact.mat`.
+
+Only one corner needs to be taught. The remaining corners are calculated automatically.
+
+### 5.3 Plan the Rectangle
+
+```matlab
+P = demoRectangleIK('PLAN',0.030,0.020);
+```
+
+This generates a 30 mm × 20 mm rectangle trajectory without moving the robot.
+
+The planner:
+- Calculates the initial pen tip position using forward kinematics.
+- Generates the four rectangle corners.
+- Interpolates straight Cartesian paths between the corners.
+- Calculates joint configurations using inverse kinematics.
+- Checks joint limits, singularities, and joint continuity.
+- Maintains constant pen height and orientation.
+
+Review the plotted trajectory before execution.
+
+### 5.4 Test Above the Board
+
+Keep the robot at the taught starting configuration. With TA approval, restore ROS position control:
+
+```matlab
+ur5e.switch_to_ros_control();
+pause(2);
+
+ur5e.activate_pos_control();
+pause(2);
+
+P = demoRectangleIK('ROBOT',0.030,0.020);
+```
+
+Type `APPROVE` after verifying clearance.
+
+### 5.5 Draw the Rectangle
+
+After a successful dry run, position the pen at the drawing surface using the lab-approved contact procedure.
+
+Record the new starting configuration and replan:
+
+```matlab
+teachRectangle
+
+P = demoRectangleIK('PLAN',0.030,0.020);
+```
+
+Restore ROS position control and execute:
+
+```matlab
+ur5e.switch_to_ros_control();
+pause(2);
+
+ur5e.activate_pos_control();
+pause(2);
+
+P = demoRectangleIK('ROBOT',0.030,0.020);
+```
+
+The robot draws the four sides, returns to the first corner, and lifts the pen by 10 mm.
+
+After verifying clearance, return home:
+
+```matlab
+returnHome
+```
+
+### 5.6 Change Rectangle Dimensions
+
+The rectangle dimensions are specified in meters:
+
+```matlab
+demoRectangleIK('PLAN',L,W);
+```
+
+- `L`: Length along the base X-axis.
+- `W`: Width along the base Y-axis.
+
+Replan before executing whenever the dimensions or starting configuration change.
+
