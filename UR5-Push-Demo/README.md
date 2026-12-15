@@ -204,15 +204,14 @@ Replan before executing whenever the dimensions or starting configuration change
 
 c = pushConfig();
 
-ur = evalin('base','ur5e');
+gst = urFwdKin(q(:),c.robotType);
 
-qStart = ur.get_current_joints();
-qStart = qStart(:);
+disp('Configured board Z (mm):')
+disp(1000*c.boardZ)
 
-validateJointConfig(qStart,c);
+disp('Tool offset (mm):')
+disp(1000*c.gtc(1:3,4))
 
-g = urFwdKin(qStart,c.robotType)*c.gtc;
-
-p1 = g(1:3,4);
-R = g(1:3,1:3);
+disp('Robot tool0 position (mm):')
+disp(1000*gst(1:3,4))
 
