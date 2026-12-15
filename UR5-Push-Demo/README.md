@@ -121,7 +121,7 @@ Review the plotted trajectory before execution.
 
 ### 5.4 Test Above the Board
 
-Keep the robot at the taught starting configuration. With TA approval, restore ROS position control:
+Keep the robot at the taught starting configuration. restore ROS position control:
 
 ```matlab
 ur5e.switch_to_ros_control();
@@ -137,7 +137,7 @@ Type `APPROVE` after verifying clearance.
 
 ### 5.5 Draw the Rectangle
 
-After a successful dry run, position the pen at the drawing surface using the lab-approved contact procedure.
+position the pen at the drawing surface using the lab-approved contact procedure.
 
 Record the new starting configuration and replan:
 
