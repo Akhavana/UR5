@@ -202,25 +202,15 @@ Replan before executing whenever the dimensions or starting configuration change
 
 
 
-update: 
- run 
-`c = pushConfig();
-s = load(fullfile(c.root,'RectangleContact.mat'));
-qCurrent = ur5e.get_current_joints();
-qCurrent = qCurrent(:);
-qError = abs(qCurrent - s.qStart(:));
-disp(qError)
-disp(max(qError))`
-c = pushConfig();
 
-s = load(fullfile(c.root,'RectangleContact.mat'));
+qError = abs(qActual - Q(:,k));
 
-qCurrent = ur5e.get_current_joints();
-qCurrent = qCurrent(:);
+fprintf('Waypoint: %d / %d\n', k, size(Q,2));
+fprintf('Maximum joint error: %.6f rad\n', max(qError));
 
-qError = abs(qCurrent - s.qStart(:));
+disp('Desired joints:');
+disp(Q(:,k));
 
-disp(qError)
-disp(max(qError))
- 
+disp('Actual joints:');
+disp(qActual);
 
