@@ -1,60 +1,30 @@
-function drawCircleSimple(c, ur5e)
+% Draw a circle with 3 cm radius from current pen position
 
-% Draw a circle from the robot's current pen position.
-% Robot must already be positioned at the desired circle center
-% with the pen touching the board.
-
-radius = 0.03;       % 3 cm
-numPoints = 100;
-moveTime = 0.15;     % Time per waypoint
-
-% Get current robot configuration
-q = ur5e.get_current_joints();
+q = ur.get_current_joints();
 q = q(:);
 
-% Get current pen pose
-gTool = urFwdKin(q, c.robotType);
-gTip = gTool * c.gtc;
+% Get current pen position and orientation
+g = urFwdKin(q,c.robotType)*c.gtc;
+center = g(1:3,4);
+R = g(1:3,1:3);
 
-% Circle center = current pen position
-center = gTip(1:3,4);
+% Generate circle
+theta = linspace(0,2*pi,100);
 
-% Keep current pen orientation
-R = gTip(1:3,1:3);
+for i = 1:length(theta)
 
-% Generate circle in the board XY plane
-theta = linspace(0, 2*pi, numPoints);
-
-fprintf('Drawing circle with radius %.1f cm...\n', radius*100);
-
-for i = 1:numPoints
-
-    % Desired pen-tip position
-    p = center + [radius*cos(theta(i));
-                  radius*sin(theta(i));
+    p = center + [0.03*cos(theta(i));
+                  0.03*sin(theta(i));
                   0];
 
-    % Desired pen-tip pose
-    gDesiredTip = [R, p; 0 0 0 1];
+    gTip = [R p; 0 0 0 1];
+    gTool = gTip/c.gtc;
 
-    % Convert pen-tip pose to robot tool pose
-    gDesiredTool = gDesiredTip / c.gtc;
+    Q = ur5InvKin(gTool,c.robotType);
 
-    % Solve inverse kinematics
-    Q = ur5InvKin(gDesiredTool, c.robotType);
+    [~,k] = min(vecnorm(Q-q,2,1));
+    q = Q(:,k);
 
-    % Select solution closest to current configuration
-    errors = vecnorm(Q - q, 2, 1);
-    [~, idx] = min(errors);
-
-    qNext = Q(:,idx);
-
-    % Move robot
-    ur5e.move_joints(qNext, moveTime);
-
-    q = qNext;
-end
-
-fprintf('Circle complete!\n');
+    ur.move_joints(q,0.1);
 
 end
