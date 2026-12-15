@@ -211,6 +211,16 @@ qCurrent = qCurrent(:);
 qError = abs(qCurrent - s.qStart(:));
 disp(qError)
 disp(max(qError))`
+c = pushConfig();
 
+s = load(fullfile(c.root,'RectangleContact.mat'));
+
+qCurrent = ur5e.get_current_joints();
+qCurrent = qCurrent(:);
+
+qError = abs(qCurrent - s.qStart(:));
+
+disp(qError)
+disp(max(qError))
  
 
