@@ -1,5 +1,4 @@
 function c = pushConfig()
-% SI units. Replace nominal values with TA-verified measurements.
 c.robotType = 'ur5';
 c.gtc = eye(4); c.gtc(1:3,4) = [0.049;0;0.12228];
 %c.radius = 0.065/(2*pi);
@@ -33,7 +32,6 @@ c.cubeTol = 0.002;
 c.physicalIKProfile = 'BOUNDED_TIMED';
 c.physicalRRProfile = 'ADAPTIVE';
 c.sceneEnabled = true;
-% Local calibration is loaded by demoConfig; TA approval is still required.
 c.calibrated = false;
 c.root = fileparts(mfilename('fullpath'));
 c.resultsDir = fullfile(c.root,'results');
