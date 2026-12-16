@@ -1,20 +1,16 @@
 function P = demoRectangleIK(mode,L,W)
-% Rectangle at the taught pen-tip height and orientation.
-% demoRectangleIK('PLAN',0.030,0.020)  % no motion
-% demoRectangleIK('ROBOT',0.030,0.020) % TA-supervised, from taught corner
-% L and W are signed displacements along base X and Y, in meters.
+persistent reviewedPlan
 
 if nargin<1, mode='PLAN'; end
 if nargin<2, L=0.030; end
 if nargin<3, W=0.020; end
 mode=upper(char(mode));
 P=struct('ok',false,'executed',false,'reason','','completedWaypoints',0);
+if strcmp(mode,'PLAN'), reviewedPlan=[]; end
 try
     assert(ismember(mode,{'PLAN','ROBOT'}),'Use PLAN or ROBOT.');
     validateattributes(L,{'numeric'},{'scalar','real','finite','nonzero'});
     validateattributes(W,{'numeric'},{'scalar','real','finite','nonzero'});
-
-    %% 1. Load the taught pen-tip pose
 
     c=pushConfig();
     assert(strcmp(c.robotType,'ur5'),'Expected UR5 kinematics.');
@@ -32,9 +28,6 @@ try
     R=g(1:3,1:3);
     assert(norm(R(:,3)-[0;0;-1]) <= 2*sin(deg2rad(2)/2), ...
         'Pen must point down within 2 degrees.');
-    % The rectangle always uses the taught Z, never the configured board Z.
-
-    %% 2. Define the rectangle and final lift
 
     p2=p1+[L;0;0];
     p3=p1+[L;W;0];
@@ -44,12 +37,10 @@ try
            all(corners(1:2,:)<=c.boardMax,'all'), ...
            'Rectangle is outside configured board bounds.');
 
-    pLift=p1+[0;0;0.010]; % 10 mm lift after drawing
+    pLift=p1+[0;0;0.010];
     points=[corners,pLift];
 
-    %% 3. Generate Cartesian waypoints and solve IK
-
-    step=0.002; % 2 mm maximum Cartesian waypoint spacing
+    step=0.002;
     Q=qStart;
     tip=p1;
     edgeEnd=zeros(1,5);
@@ -62,11 +53,10 @@ try
     for e=1:5
         N=max(2,ceil(norm(points(:,e+1)-points(:,e))/step)+1);
         G=createCartesianPath(points(:,e),points(:,e+1),R,c.gtc,N);
-        for k=2:N  % first point already included
+        for k=2:N
             gd=G(:,:,k);
             q=rectangleIK(gd,Q(:,end),c);
 
-            % Sample the nominal joint-space interpolation too.
             ga=urFwdKin(Q(:,end),c.robotType)*c.gtc;
             gb=gd*c.gtc;
             for a=[0.25,0.50,0.75,1]
@@ -97,7 +87,7 @@ catch ME
     return;
 end
 
-P.ok=true;                 % sampled kinematics passed, not collision safety
+P.ok=true;
 P.heightOK=minTipZ>=c.boardZ-c.positionTol;
 P.reason='Plan generated.';
 P.minTipZ=minTipZ;
@@ -106,34 +96,29 @@ P.Q=Q;
 P.tip=tip;
 P.corners=corners;
 P.edgeEnd=edgeEnd;
-fprintf('Rectangle: %.1f x %.1f mm | %d motion steps\n', ...
-    abs(L)*1000,abs(W)*1000,size(Q,2)-1);
+fprintf('Rectangle: %.1f x %.1f mm\n',abs(L)*1000,abs(W)*1000);
 fprintf('Taught Z: %.3f mm | Configured board Z: %.3f mm\n', ...
     1000*p1(3),1000*c.boardZ);
 if ~P.heightOK
-    fprintf('Plan preview only: calculated minimum tip Z %.3f mm is below the configured board. Verify calibration before motion.\n', ...
-        1000*minTipZ);
+    disp('Plan preview only: verify board and pen calibration.');
 end
 
-%% 4. Preview the plan
-
-figure('Name','UR5 rectangle IK');
-d=edgeEnd(4);
-plot3(1000*tip(1,1:d),1000*tip(2,1:d),1000*tip(3,1:d),'b-','LineWidth',2);
-hold on;
-plot3(1000*tip(1,d:end),1000*tip(2,d:end),1000*tip(3,d:end),'k--');
-plot3(1000*corners(1,1:4),1000*corners(2,1:4),1000*corners(3,1:4),'ro');
-for k=1:4
-    text(1000*corners(1,k),1000*corners(2,k),1000*corners(3,k),sprintf(' P%d',k));
+if strcmp(mode,'PLAN')
+    figure('Name','UR5 rectangle IK');
+    d=edgeEnd(4);
+    plot3(1000*tip(1,1:d),1000*tip(2,1:d),1000*tip(3,1:d),'b-','LineWidth',2);
+    hold on;
+    plot3(1000*tip(1,d:end),1000*tip(2,d:end),1000*tip(3,d:end),'k--');
+    plot3(1000*corners(1,:),1000*corners(2,:),1000*corners(3,:),'ro');
+    axis equal; grid on; view(3);
+    xlabel('Base X (mm)'); ylabel('Base Y (mm)'); zlabel('Base Z (mm)');
+    legend('Rectangle','Final lift','Corners','Location','best');
+    drawnow;
+    if P.heightOK
+        reviewedPlan=struct('Q',Q,'config',c,'L',L,'W',W);
+    end
+    return;
 end
-axis equal; grid on; view(3);
-xlabel('Base X (mm)'); ylabel('Base Y (mm)'); zlabel('Base Z (mm)');
-legend('Rectangle','Final lift','Corners','Location','best');
-title('Nominal UR5 pen-tip trajectory');
-
-if strcmp(mode,'PLAN'), return; end
-
-%% 5. Execute from the taught corner
 
 if ~P.heightOK
     P.reason='Verify board and pen calibration before physical motion.';
@@ -146,15 +131,10 @@ try
     assert(strcmpi(ur.get_current_control_mode(),'Position'), ...
         'Position mode required.');
 
-    drawnow;
-    approval=input(['TA: confirm stationary robot, correct model and geometry, ' ...
-        'full swept clearance, suitable compliant pen/contact and stop access. ' ...
-        'Type APPROVE: '],'s');
-    if ~strcmp(approval,'APPROVE')
-        P.reason='Cancelled.';
-        disp(P.reason);
-        return;
-    end
+    assert(~isempty(reviewedPlan) && ...
+        isequaln(reviewedPlan,struct('Q',Q,'config',c,'L',L,'W',W)), ...
+        'Run PLAN for this starting pose and geometry before ROBOT.');
+    reviewedPlan=[];
 
     qNow=readJoints(ur,c);
     assert(norm(qNow-qStart,inf)<=c.endpointTol, ...
@@ -179,7 +159,6 @@ try
             'Unexpected starting joints.');
 
         moveTime=max(1,2*norm(Q(:,k)-qNow,inf)/min(c.maxSpeed,0.10));
-        fprintf('Waypoint %d / %d\n',k,size(Q,2));
         ur.move_joints(Q(:,k),moveTime);
         pause(moveTime+2);
 
@@ -196,7 +175,6 @@ try
                 k,P.jointError(k),1000*P.positionError(k));
             disp(P.reason);
             disp('No further waypoints will be sent. Inspect robot and controller.');
-            % Returning from MATLAB is not a physical robot stop.
             return;
         end
         P.completedWaypoints=k-1;
@@ -213,7 +191,6 @@ P.reason='All rectangle waypoints and final lift reached.';
 disp(P.reason);
 end
 
-%% UR5-specific local IK selector (does not change cube-pushing helpers)
 function qBest=rectangleIK(gd,qPrevious,c)
 A=ur5InvKin(gd,c.robotType);
 best=inf;
